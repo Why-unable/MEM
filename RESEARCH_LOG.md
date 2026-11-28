@@ -20,6 +20,7 @@
 | 2026-11-27 | macOS / Codex | 时间化效果、数据集与 baseline 变化 | [research-log/2026-11-27-baseline-timeline.md](research-log/2026-11-27-baseline-timeline.md) |
 | 2026-11-27 | macOS / Codex | 多机部署与文档一致性更新 | [research-log/2026-11-27-multimachine-docs.md](research-log/2026-11-27-multimachine-docs.md) |
 | 2026-11-27 | macOS / Codex | 硕士开题报告资料包 | [research-log/2026-11-27-proposal-pack.md](research-log/2026-11-27-proposal-pack.md) |
+| 2026-11-29 | Windows / Codex | LongMemEval-S 事实记忆更新预实验（30 例机制重放） | [research-log/2026-11-29-memory-update-pilot.md](research-log/2026-11-29-memory-update-pilot.md) |
 
 ## 记录规范
 

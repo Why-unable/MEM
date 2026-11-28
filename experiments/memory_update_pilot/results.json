@@ -1,0 +1,1236 @@
+{
+  "experiment": "LongMemEval-S temporal fact update mechanism pilot",
+  "run_date": "2026-11-29",
+  "method_type": "oracle-annotated deterministic state replay",
+  "dataset": {
+    "path": "data/agent-memory-2025/datasets/longmemeval_s_cleaned.json",
+    "sha256": "D6F21EA9D60A0D56F34A05B609C79C88A451D2AE03597821EA3D5A9678C3A442",
+    "items": 500,
+    "knowledge_update_items": 78,
+    "pilot_cases": 30,
+    "selection": "Purposive, source-checked pilot cases drawn from the knowledge-update split; not a random sample."
+  },
+  "assumptions": [
+    "Source chronology uses the dataset session timestamp plus message index; it is not a direct annotation of when the underlying real-world fact became valid.",
+    "The reversed arrival sequence is a controlled stress test, not a delay recorded by LongMemEval.",
+    "Fact transitions are manually annotated; this run does not evaluate LLM extraction or answer generation."
+  ],
+  "metrics": {
+    "cases": 30,
+    "annotated_versions": 60,
+    "update_kind_counts": {
+      "cumulative_snapshot": 12,
+      "explicit_correction": 1,
+      "mutable_inventory": 1,
+      "mutable_scalar": 9,
+      "preference_change": 1,
+      "relation_change": 2,
+      "status_transition": 2,
+      "time_derived_state": 2
+    },
+    "benchmark_query_view_targets": {
+      "both": 2,
+      "new": 26,
+      "old": 2
+    },
+    "ordered_arrival_lww_current_correct": 30,
+    "delayed_old_arrival_lww_current_correct": 0,
+    "ordered_source_time_lww_current_correct": 30,
+    "delayed_old_source_time_lww_current_correct": 30,
+    "versioned_ledger_current_correct": 30,
+    "versioned_ledger_historical_correct": 30,
+    "versioned_source_complete": 30,
+    "single_slot_historical_versions_retained": 0,
+    "ordered_single_slot_benchmark_query_views_supported": 26,
+    "versioned_ledger_benchmark_query_views_supported": 30,
+    "versioned_historical_source_locations_retained": 30,
+    "ordered_arrival_lww_current_correct_percent": 100.0,
+    "delayed_old_arrival_lww_current_correct_percent": 0.0,
+    "ordered_source_time_lww_current_correct_percent": 100.0,
+    "delayed_old_source_time_lww_current_correct_percent": 100.0,
+    "versioned_ledger_current_correct_percent": 100.0,
+    "versioned_ledger_historical_correct_percent": 100.0,
+    "versioned_source_complete_percent": 100.0,
+    "ordered_single_slot_benchmark_query_views_supported_percent": 86.7,
+    "versioned_ledger_benchmark_query_views_supported_percent": 100.0,
+    "versioned_historical_source_locations_retained_percent": 100.0
+  },
+  "cases": [
+    {
+      "id": "best_5k_time",
+      "question_id": "6a1eabeb",
+      "benchmark_question": "What was my personal best time in the charity 5K run?",
+      "benchmark_answer": "25 minutes and 50 seconds (or 25:50)",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "25:50",
+      "subject": "user",
+      "predicate": "charity_5k_personal_best",
+      "update_kind": "mutable_scalar",
+      "old_value": "27:12",
+      "new_value": "25:50",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_a25d4a91_1",
+          "session_date": "2023/05/23 (Tue) 13:01",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_a25d4a91_2",
+          "session_date": "2023/05/30 (Tue) 13:53",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "best_5k_time:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "25:50",
+      "delayed_old_arrival_lww_current": "27:12",
+      "ordered_event_time_lww_current": "25:50",
+      "delayed_event_time_lww_current": "25:50",
+      "versioned_ledger_current": "25:50",
+      "versioned_ledger_historical": "27:12",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "korean_restaurants_tried",
+      "question_id": "6aeb4375",
+      "benchmark_question": "How many Korean restaurants have I tried in my city?",
+      "benchmark_answer": "four",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "4",
+      "subject": "user",
+      "predicate": "korean_restaurants_tried_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "3",
+      "new_value": "4",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_3f9693b7_1",
+          "session_date": "2023/08/11 (Fri) 09:09",
+          "message_index": 8,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_3f9693b7_2",
+          "session_date": "2023/09/30 (Sat) 15:06",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "korean_restaurants_tried:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "4",
+      "delayed_old_arrival_lww_current": "3",
+      "ordered_event_time_lww_current": "4",
+      "delayed_event_time_lww_current": "4",
+      "versioned_ledger_current": "4",
+      "versioned_ledger_historical": "3",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "mortgage_preapproval",
+      "question_id": "852ce960",
+      "benchmark_question": "What was the amount I was pre-approved for when I got my mortgage from Wells Fargo?",
+      "benchmark_answer": "$400,000",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "$400,000",
+      "subject": "user",
+      "predicate": "wells_fargo_preapproval_amount",
+      "update_kind": "mutable_scalar",
+      "old_value": "$350,000",
+      "new_value": "$400,000",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_3a6f1e82_1",
+          "session_date": "2023/08/11 (Fri) 00:01",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_3a6f1e82_2",
+          "session_date": "2023/11/30 (Thu) 00:36",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "mortgage_preapproval:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "$400,000",
+      "delayed_old_arrival_lww_current": "$350,000",
+      "ordered_event_time_lww_current": "$400,000",
+      "delayed_event_time_lww_current": "$400,000",
+      "versioned_ledger_current": "$400,000",
+      "versioned_ledger_historical": "$350,000",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "yoga_frequency",
+      "question_id": "945e3d21",
+      "benchmark_question": "How often do I attend yoga classes to help with my anxiety?",
+      "benchmark_answer": "Three times a week.",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "three times a week",
+      "subject": "user",
+      "predicate": "yoga_classes_per_week",
+      "update_kind": "mutable_scalar",
+      "old_value": "twice a week",
+      "new_value": "three times a week",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_6a4f8626_1",
+          "session_date": "2023/08/11 (Fri) 05:12",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_6a4f8626_2",
+          "session_date": "2023/11/30 (Thu) 03:29",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "yoga_frequency:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "three times a week",
+      "delayed_old_arrival_lww_current": "twice a week",
+      "ordered_event_time_lww_current": "three times a week",
+      "delayed_event_time_lww_current": "three times a week",
+      "versioned_ledger_current": "three times a week",
+      "versioned_ledger_historical": "twice a week",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "mother_grocery_method",
+      "question_id": "d7c942c3",
+      "benchmark_question": "Is my mom using the same grocery list method as me?",
+      "benchmark_answer": "Yes.",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "same app as user",
+      "subject": "mother",
+      "predicate": "uses_grocery_list_method",
+      "update_kind": "relation_change",
+      "old_value": "paper list",
+      "new_value": "same app as user",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_eecb10d9_1",
+          "session_date": "2023/03/11 (Sat) 12:42",
+          "message_index": 8,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_eecb10d9_2",
+          "session_date": "2023/04/30 (Sun) 20:09",
+          "message_index": 4,
+          "ingest_order": 1,
+          "supersedes": "mother_grocery_method:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "same app as user",
+      "delayed_old_arrival_lww_current": "paper list",
+      "ordered_event_time_lww_current": "same app as user",
+      "delayed_event_time_lww_current": "same app as user",
+      "versioned_ledger_current": "same app as user",
+      "versioned_ledger_historical": "paper list",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "sculpture_work_hours",
+      "question_id": "71315a70",
+      "benchmark_question": "How many hours have I spent on my abstract ocean sculpture?",
+      "benchmark_answer": "10-12 hours",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "10-12 hours",
+      "subject": "user",
+      "predicate": "hours_spent_on_ocean_sculpture",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "5-6 hours",
+      "new_value": "10-12 hours",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_c44b9df4_1",
+          "session_date": "2023/06/11 (Sun) 03:51",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_c44b9df4_2",
+          "session_date": "2023/06/17 (Sat) 09:26",
+          "message_index": 10,
+          "ingest_order": 1,
+          "supersedes": "sculpture_work_hours:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "10-12 hours",
+      "delayed_old_arrival_lww_current": "5-6 hours",
+      "ordered_event_time_lww_current": "10-12 hours",
+      "delayed_event_time_lww_current": "10-12 hours",
+      "versioned_ledger_current": "10-12 hours",
+      "versioned_ledger_historical": "5-6 hours",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "bike_count",
+      "question_id": "89941a93",
+      "benchmark_question": "How many bikes do I currently own?",
+      "benchmark_answer": "4",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "4",
+      "subject": "user",
+      "predicate": "owned_bike_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "3",
+      "new_value": "4",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_e1403127_1",
+          "session_date": "2023/02/22 (Wed) 20:54",
+          "message_index": 6,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_e1403127_2",
+          "session_date": "2023/10/10 (Tue) 01:12",
+          "message_index": 4,
+          "ingest_order": 1,
+          "supersedes": "bike_count:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "4",
+      "delayed_old_arrival_lww_current": "3",
+      "ordered_event_time_lww_current": "4",
+      "delayed_event_time_lww_current": "4",
+      "versioned_ledger_current": "4",
+      "versioned_ledger_historical": "3",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "short_stories_written",
+      "question_id": "a1eacc2a",
+      "benchmark_question": "How many short stories have I written since I started writing regularly?",
+      "benchmark_answer": "seven",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "7",
+      "subject": "user",
+      "predicate": "short_stories_written_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "4",
+      "new_value": "7",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_0eb23770_1",
+          "session_date": "2023/05/23 (Tue) 18:21",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_0eb23770_2",
+          "session_date": "2023/05/30 (Tue) 08:43",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "short_stories_written:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "7",
+      "delayed_old_arrival_lww_current": "4",
+      "ordered_event_time_lww_current": "7",
+      "delayed_event_time_lww_current": "7",
+      "versioned_ledger_current": "7",
+      "versioned_ledger_historical": "4",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "book_page_progress",
+      "question_id": "184da446",
+      "benchmark_question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+      "benchmark_answer": "220",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "220",
+      "subject": "user",
+      "predicate": "pages_read_short_history_nearly_everything",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "200",
+      "new_value": "220",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_e2f4f947_1",
+          "session_date": "2023/05/20 (Sat) 21:24",
+          "message_index": 0,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_e2f4f947_2",
+          "session_date": "2023/05/29 (Mon) 09:12",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "book_page_progress:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "220",
+      "delayed_old_arrival_lww_current": "200",
+      "ordered_event_time_lww_current": "220",
+      "delayed_event_time_lww_current": "220",
+      "versioned_ledger_current": "220",
+      "versioned_ledger_historical": "200",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "engineers_led",
+      "question_id": "031748ae",
+      "benchmark_question": "How many engineers do I lead when I just started my new role as Senior Software Engineer? How many engineers do I lead now?",
+      "benchmark_answer": "When you just started your new role as Senior Software Engineer, you led 4 engineers. Now, you lead 5 engineers",
+      "benchmark_query_target": "both",
+      "expected_benchmark_value": [
+        "4",
+        "5"
+      ],
+      "subject": "user",
+      "predicate": "engineers_led_as_senior_software_engineer",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "4",
+      "new_value": "5",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_8748f791_1",
+          "session_date": "2023/05/11 (Thu) 02:02",
+          "message_index": 10,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_8748f791_2",
+          "session_date": "2023/10/24 (Tue) 13:53",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "engineers_led:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "5",
+      "delayed_old_arrival_lww_current": "4",
+      "ordered_event_time_lww_current": "5",
+      "delayed_event_time_lww_current": "5",
+      "versioned_ledger_current": "5",
+      "versioned_ledger_historical": "4",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "to_watch_list_count",
+      "question_id": "4d6b87c8",
+      "benchmark_question": "How many titles are currently on my to-watch list?",
+      "benchmark_answer": "25",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "25",
+      "subject": "user",
+      "predicate": "to_watch_list_title_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "20",
+      "new_value": "25",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_766ab8da_1",
+          "session_date": "2023/05/20 (Sat) 10:19",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_766ab8da_2",
+          "session_date": "2023/05/22 (Mon) 03:27",
+          "message_index": 10,
+          "ingest_order": 1,
+          "supersedes": "to_watch_list_count:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "25",
+      "delayed_old_arrival_lww_current": "20",
+      "ordered_event_time_lww_current": "25",
+      "delayed_event_time_lww_current": "25",
+      "versioned_ledger_current": "25",
+      "versioned_ledger_historical": "20",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "fitbit_duration",
+      "question_id": "08e075c7",
+      "benchmark_question": "How long have I been using my Fitbit Charge 3?",
+      "benchmark_answer": "9 months",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "9 months",
+      "subject": "user",
+      "predicate": "months_using_fitbit_charge_3",
+      "update_kind": "time_derived_state",
+      "old_value": "6 months",
+      "new_value": "9 months",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_cdbe2250_1",
+          "session_date": "2023/06/18 (Sun) 00:59",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_cdbe2250_2",
+          "session_date": "2023/09/02 (Sat) 01:13",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "fitbit_duration:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "9 months",
+      "delayed_old_arrival_lww_current": "6 months",
+      "ordered_event_time_lww_current": "9 months",
+      "delayed_event_time_lww_current": "9 months",
+      "versioned_ledger_current": "9 months",
+      "versioned_ledger_historical": "6 months",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "therapy_frequency",
+      "question_id": "2698e78f",
+      "benchmark_question": "How often do I see my therapist, Dr. Smith?",
+      "benchmark_answer": "every week",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "every week",
+      "subject": "user",
+      "predicate": "sessions_with_dr_smith_frequency",
+      "update_kind": "mutable_scalar",
+      "old_value": "every two weeks",
+      "new_value": "every week",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_9282283d_1",
+          "session_date": "2023/04/03 (Mon) 14:18",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_9282283d_2",
+          "session_date": "2023/11/03 (Fri) 19:56",
+          "message_index": 4,
+          "ingest_order": 1,
+          "supersedes": "therapy_frequency:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "every week",
+      "delayed_old_arrival_lww_current": "every two weeks",
+      "ordered_event_time_lww_current": "every week",
+      "delayed_event_time_lww_current": "every week",
+      "versioned_ledger_current": "every week",
+      "versioned_ledger_historical": "every two weeks",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "harajuku_residence_duration",
+      "question_id": "2133c1b5",
+      "benchmark_question": "How long have I been living in my current apartment in Harajuku?",
+      "benchmark_answer": "3 months",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "3 months",
+      "subject": "user",
+      "predicate": "months_living_in_harajuku_apartment",
+      "update_kind": "time_derived_state",
+      "old_value": "1 month",
+      "new_value": "3 months",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_52382508_1",
+          "session_date": "2023/04/11 (Tue) 08:03",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_52382508_2",
+          "session_date": "2023/10/15 (Sun) 20:50",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "harajuku_residence_duration:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "3 months",
+      "delayed_old_arrival_lww_current": "1 month",
+      "ordered_event_time_lww_current": "3 months",
+      "delayed_event_time_lww_current": "3 months",
+      "versioned_ledger_current": "3 months",
+      "versioned_ledger_historical": "1 month",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "united_status",
+      "question_id": "50635ada",
+      "benchmark_question": "What was my previous frequent flyer status on United Airlines before I got the current status?",
+      "benchmark_answer": "Premier Silver",
+      "benchmark_query_target": "old",
+      "expected_benchmark_value": "Premier Silver",
+      "subject": "user",
+      "predicate": "united_mileageplus_status",
+      "update_kind": "status_transition",
+      "old_value": "Premier Silver",
+      "new_value": "Premier Gold",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_dcd74827_1",
+          "session_date": "2022/09/16 (Fri) 17:22",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_dcd74827_2",
+          "session_date": "2023/05/30 (Tue) 08:58",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "united_status:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "Premier Gold",
+      "delayed_old_arrival_lww_current": "Premier Silver",
+      "ordered_event_time_lww_current": "Premier Gold",
+      "delayed_event_time_lww_current": "Premier Gold",
+      "versioned_ledger_current": "Premier Gold",
+      "versioned_ledger_historical": "Premier Silver",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "egg_inventory",
+      "question_id": "ed4ddc30",
+      "benchmark_question": "How many dozen eggs do we currently have stocked up in our refrigerator?",
+      "benchmark_answer": "20",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "20 dozen",
+      "subject": "user",
+      "predicate": "dozens_of_eggs_in_refrigerator",
+      "update_kind": "mutable_inventory",
+      "old_value": "30 dozen",
+      "new_value": "20 dozen",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_babbaccb_1",
+          "session_date": "2023/01/11 (Wed) 23:15",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_babbaccb_2",
+          "session_date": "2023/03/15 (Wed) 08:18",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "egg_inventory:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "20 dozen",
+      "delayed_old_arrival_lww_current": "30 dozen",
+      "ordered_event_time_lww_current": "20 dozen",
+      "delayed_event_time_lww_current": "20 dozen",
+      "versioned_ledger_current": "20 dozen",
+      "versioned_ledger_historical": "30 dozen",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "tennis_frequency",
+      "question_id": "f685340e",
+      "benchmark_question": "How often do I play tennis with my friends at the local park previously? How often do I play now?",
+      "benchmark_answer": "Previously, you play tennis with your friends at the local park every week (on Sunday). Currently, you play tennis every other week (on Sunday).",
+      "benchmark_query_target": "both",
+      "expected_benchmark_value": [
+        "every week",
+        "every other week"
+      ],
+      "subject": "user",
+      "predicate": "tennis_with_friends_frequency",
+      "update_kind": "mutable_scalar",
+      "old_value": "every week",
+      "new_value": "every other week",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_25df025b_1",
+          "session_date": "2023/03/11 (Sat) 18:01",
+          "message_index": 0,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_25df025b_2",
+          "session_date": "2023/07/30 (Sun) 04:03",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "tennis_frequency:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "every other week",
+      "delayed_old_arrival_lww_current": "every week",
+      "ordered_event_time_lww_current": "every other week",
+      "delayed_event_time_lww_current": "every other week",
+      "versioned_ledger_current": "every other week",
+      "versioned_ledger_historical": "every week",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "gym_time",
+      "question_id": "59524333",
+      "benchmark_question": "What time do I usually go to the gym?",
+      "benchmark_answer": "6:00 pm",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "6:00 pm",
+      "subject": "user",
+      "predicate": "usual_gym_time",
+      "update_kind": "mutable_scalar",
+      "old_value": "7:00 pm",
+      "new_value": "6:00 pm",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_b28f2c7a_1",
+          "session_date": "2023/02/11 (Sat) 07:00",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_b28f2c7a_2",
+          "session_date": "2023/05/30 (Tue) 07:52",
+          "message_index": 4,
+          "ingest_order": 1,
+          "supersedes": "gym_time:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "6:00 pm",
+      "delayed_old_arrival_lww_current": "7:00 pm",
+      "ordered_event_time_lww_current": "6:00 pm",
+      "delayed_event_time_lww_current": "6:00 pm",
+      "versioned_ledger_current": "6:00 pm",
+      "versioned_ledger_historical": "7:00 pm",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "hm_tops_count",
+      "question_id": "4b24c848",
+      "benchmark_question": "How many tops have I bought from H&M so far?",
+      "benchmark_answer": "five",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "5",
+      "subject": "user",
+      "predicate": "hm_tops_bought_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "3",
+      "new_value": "5",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_2cec623b_1",
+          "session_date": "2023/08/11 (Fri) 03:18",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_2cec623b_2",
+          "session_date": "2023/09/30 (Sat) 06:40",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "hm_tops_count:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "5",
+      "delayed_old_arrival_lww_current": "3",
+      "ordered_event_time_lww_current": "5",
+      "delayed_event_time_lww_current": "5",
+      "versioned_ledger_current": "5",
+      "versioned_ledger_historical": "3",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "bird_species_count",
+      "question_id": "affe2881",
+      "benchmark_question": "How many different species of birds have I seen in my local park?",
+      "benchmark_answer": "32",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "32",
+      "subject": "user",
+      "predicate": "bird_species_seen_in_local_park_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "27",
+      "new_value": "32",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_90de9b4d_1",
+          "session_date": "2023/05/24 (Wed) 01:31",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_90de9b4d_2",
+          "session_date": "2023/05/29 (Mon) 17:18",
+          "message_index": 2,
+          "ingest_order": 1,
+          "supersedes": "bird_species_count:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "32",
+      "delayed_old_arrival_lww_current": "27",
+      "ordered_event_time_lww_current": "32",
+      "delayed_event_time_lww_current": "32",
+      "versioned_ledger_current": "32",
+      "versioned_ledger_historical": "27",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "apex_level_goal",
+      "question_id": "9bbe84a2",
+      "benchmark_question": "What was my previous goal for my Apex Legends level before I updated my goal?",
+      "benchmark_answer": "level 100",
+      "benchmark_query_target": "old",
+      "expected_benchmark_value": "level 100",
+      "subject": "user",
+      "predicate": "apex_legends_level_goal",
+      "update_kind": "mutable_scalar",
+      "old_value": "level 100",
+      "new_value": "level 150",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_c6a0c6c2_1",
+          "session_date": "2023/06/16 (Fri) 04:38",
+          "message_index": 0,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_c6a0c6c2_2",
+          "session_date": "2023/09/30 (Sat) 12:45",
+          "message_index": 8,
+          "ingest_order": 1,
+          "supersedes": "apex_level_goal:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "level 150",
+      "delayed_old_arrival_lww_current": "level 100",
+      "ordered_event_time_lww_current": "level 150",
+      "delayed_event_time_lww_current": "level 150",
+      "versioned_ledger_current": "level 150",
+      "versioned_ledger_historical": "level 100",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "sneaker_storage_location",
+      "question_id": "07741c45",
+      "benchmark_question": "Where do I currently keep my old sneakers?",
+      "benchmark_answer": "in a shoe rack in my closet",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "shoe rack in my closet",
+      "subject": "user",
+      "predicate": "old_sneakers_storage_location",
+      "update_kind": "relation_change",
+      "old_value": "under my bed",
+      "new_value": "shoe rack in my closet",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_7e9ad7b4_1",
+          "session_date": "2023/05/25 (Thu) 10:04",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_7e9ad7b4_2",
+          "session_date": "2023/05/29 (Mon) 15:01",
+          "message_index": 10,
+          "ingest_order": 1,
+          "supersedes": "sneaker_storage_location:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "shoe rack in my closet",
+      "delayed_old_arrival_lww_current": "under my bed",
+      "ordered_event_time_lww_current": "shoe rack in my closet",
+      "delayed_event_time_lww_current": "shoe rack in my closet",
+      "versioned_ledger_current": "shoe rack in my closet",
+      "versioned_ledger_historical": "under my bed",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "pre1920_coin_count",
+      "question_id": "69fee5aa",
+      "benchmark_question": "How many pre-1920 American coins do I have in my collection?",
+      "benchmark_answer": "38",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "38",
+      "subject": "user",
+      "predicate": "pre_1920_american_coin_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "37",
+      "new_value": "38",
+      "new_value_basis": "gold answer plus one explicit addition event",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_d6028d6e_1",
+          "session_date": "2023/05/27 (Sat) 18:09",
+          "message_index": 8,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_d6028d6e_2",
+          "session_date": "2023/05/29 (Mon) 00:54",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "pre1920_coin_count:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "38",
+      "delayed_old_arrival_lww_current": "37",
+      "ordered_event_time_lww_current": "38",
+      "delayed_event_time_lww_current": "38",
+      "versioned_ledger_current": "38",
+      "versioned_ledger_historical": "37",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "morning_coffee_limit",
+      "question_id": "c6853660",
+      "benchmark_question": "Did I mostly recently increase or decrease the limit on the number of cups of coffee in the morning?",
+      "benchmark_answer": "You increased the limit (from one cup to two cups)",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "two cups",
+      "subject": "user",
+      "predicate": "morning_coffee_cup_limit",
+      "update_kind": "mutable_scalar",
+      "old_value": "one cup",
+      "new_value": "two cups",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_626e93c4_1",
+          "session_date": "2023/05/25 (Thu) 12:35",
+          "message_index": 0,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_626e93c4_2",
+          "session_date": "2023/05/26 (Fri) 19:25",
+          "message_index": 6,
+          "ingest_order": 1,
+          "supersedes": "morning_coffee_limit:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "two cups",
+      "delayed_old_arrival_lww_current": "one cup",
+      "ordered_event_time_lww_current": "two cups",
+      "delayed_event_time_lww_current": "two cups",
+      "versioned_ledger_current": "two cups",
+      "versioned_ledger_historical": "one cup",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "camera_trip_count",
+      "question_id": "26bdc477",
+      "benchmark_question": "How many trips have I taken my Canon EOS 80D camera on?",
+      "benchmark_answer": "five",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "5",
+      "subject": "user",
+      "predicate": "canon_eos_80d_trips_count",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "3",
+      "new_value": "5",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_f762ad8d_1",
+          "session_date": "2023/03/16 (Thu) 19:05",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_f762ad8d_2",
+          "session_date": "2023/05/30 (Tue) 00:43",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "camera_trip_count:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "5",
+      "delayed_old_arrival_lww_current": "3",
+      "ordered_event_time_lww_current": "5",
+      "delayed_event_time_lww_current": "5",
+      "versioned_ledger_current": "5",
+      "versioned_ledger_historical": "3",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "star_threshold_correction",
+      "question_id": "0f05491a",
+      "benchmark_question": "How many stars do I need to reach the gold level on my Starbucks Rewards app?",
+      "benchmark_answer": 120,
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "120 stars",
+      "subject": "user",
+      "predicate": "starbucks_gold_threshold_stars",
+      "update_kind": "explicit_correction",
+      "old_value": "125 stars",
+      "new_value": "120 stars",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_d6d2eba8_1",
+          "session_date": "2023/07/11 (Tue) 00:07",
+          "message_index": 10,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_d6d2eba8_2",
+          "session_date": "2023/07/30 (Sun) 02:08",
+          "message_index": 6,
+          "ingest_order": 1,
+          "supersedes": "star_threshold_correction:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "120 stars",
+      "delayed_old_arrival_lww_current": "125 stars",
+      "ordered_event_time_lww_current": "120 stars",
+      "delayed_event_time_lww_current": "120 stars",
+      "versioned_ledger_current": "120 stars",
+      "versioned_ledger_historical": "125 stars",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "cocktail_class_day",
+      "question_id": "ce6d2d27",
+      "benchmark_question": "What day of the week do I take a cocktail-making class?",
+      "benchmark_answer": "Friday",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "Friday",
+      "subject": "user",
+      "predicate": "cocktail_class_weekday",
+      "update_kind": "mutable_scalar",
+      "old_value": "Thursday",
+      "new_value": "Friday",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_73540165_1",
+          "session_date": "2023/06/16 (Fri) 13:26",
+          "message_index": 4,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_73540165_2",
+          "session_date": "2023/06/30 (Fri) 22:49",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "cocktail_class_day:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "Friday",
+      "delayed_old_arrival_lww_current": "Thursday",
+      "ordered_event_time_lww_current": "Friday",
+      "delayed_event_time_lww_current": "Friday",
+      "versioned_ledger_current": "Friday",
+      "versioned_ledger_historical": "Thursday",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "bbq_sauce_preference",
+      "question_id": "18bc8abd",
+      "benchmark_question": "What brand of BBQ sauce am I currently obsessed with?",
+      "benchmark_answer": "Kansas City Masterpiece",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "Kansas City Masterpiece",
+      "subject": "user",
+      "predicate": "currently_preferred_bbq_sauce",
+      "update_kind": "preference_change",
+      "old_value": "Sweet Baby Ray's",
+      "new_value": "Kansas City Masterpiece",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_fff743f5_1",
+          "session_date": "2023/04/16 (Sun) 02:28",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_fff743f5_2",
+          "session_date": "2023/06/30 (Fri) 05:15",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "bbq_sauce_preference:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "Kansas City Masterpiece",
+      "delayed_old_arrival_lww_current": "Sweet Baby Ray's",
+      "ordered_event_time_lww_current": "Kansas City Masterpiece",
+      "delayed_event_time_lww_current": "Kansas City Masterpiece",
+      "versioned_ledger_current": "Kansas City Masterpiece",
+      "versioned_ledger_historical": "Sweet Baby Ray's",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "nightingale_reading_status",
+      "question_id": "b01defab",
+      "benchmark_question": "Did I finish reading 'The Nightingale' by Kristin Hannah?",
+      "benchmark_answer": "Yes",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "finished",
+      "subject": "user",
+      "predicate": "finished_reading_the_nightingale",
+      "update_kind": "status_transition",
+      "old_value": "not finished",
+      "new_value": "finished",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_8c0712af_1",
+          "session_date": "2023/01/21 (Sat) 15:05",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_8c0712af_2",
+          "session_date": "2023/03/30 (Thu) 01:14",
+          "message_index": 0,
+          "ingest_order": 1,
+          "supersedes": "nightingale_reading_status:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "finished",
+      "delayed_old_arrival_lww_current": "not finished",
+      "ordered_event_time_lww_current": "finished",
+      "delayed_event_time_lww_current": "finished",
+      "versioned_ledger_current": "finished",
+      "versioned_ledger_historical": "not finished",
+      "versioned_source_complete": true
+    },
+    {
+      "id": "ticket_to_ride_high_score",
+      "question_id": "0e4e4c46",
+      "benchmark_question": "What is my current highest score in Ticket to Ride?",
+      "benchmark_answer": "132 points",
+      "benchmark_query_target": "new",
+      "expected_benchmark_value": "132 points",
+      "subject": "user",
+      "predicate": "ticket_to_ride_highest_score",
+      "update_kind": "cumulative_snapshot",
+      "old_value": "124 points",
+      "new_value": "132 points",
+      "new_value_basis": "direct source statement",
+      "source_order": [
+        {
+          "version": "v1",
+          "session_id": "answer_f2f998c7_1",
+          "session_date": "2023/05/23 (Tue) 03:08",
+          "message_index": 2,
+          "ingest_order": 2,
+          "supersedes": null
+        },
+        {
+          "version": "v2",
+          "session_id": "answer_f2f998c7_2",
+          "session_date": "2023/05/25 (Thu) 22:16",
+          "message_index": 8,
+          "ingest_order": 1,
+          "supersedes": "ticket_to_ride_high_score:v1"
+        }
+      ],
+      "ordered_arrival_lww_current": "132 points",
+      "delayed_old_arrival_lww_current": "124 points",
+      "ordered_event_time_lww_current": "132 points",
+      "delayed_event_time_lww_current": "132 points",
+      "versioned_ledger_current": "132 points",
+      "versioned_ledger_historical": "124 points",
+      "versioned_source_complete": true
+    }
+  ]
+}

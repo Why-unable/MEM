@@ -1,6 +1,6 @@
 # MEM Status
 
-> 更新时间：2026-11-27
+> 更新时间：2026-11-29
 > 当前阶段：`v0.2.4 — 多机研究协作与证据运营`
 > 当前研究主题：`Agent Memory 2025+`
 > 当前研究分支：`research/agent-memory-evidence`
@@ -43,7 +43,11 @@ CCF-B：2
 verified：0
 ```
 
+LongMemEval-S 更新机制预实验已完成首轮：从 78 条 `knowledge-update` 中目的性选取 30 条、核对 60 个版本来源。该轮是 oracle 状态重放，不是端到端模型评测；到达顺序覆盖在逆序压力场景下 0/30 保持当前值，版本化账本当前/历史状态均 30/30。详见 `experiments/memory_update_pilot/REPORT.md`。
+
 ## 最近完成
+
+- 完成 LongMemEval-S 事实记忆更新机制预实验：30 例、三种更新存储规则、来源时间与迟到旧证据压力重放。
 
 - 完成 52/52 逐篇 evidence。
 - 完成 A–G 七条主线的全文扫描与综合页。
@@ -59,7 +63,7 @@ verified：0
 2. 选择 RQ1，设计统一实验协议：固定 benchmark、metric、backbone、judge、retrieval budget。
 3. 对 52 张 evidence 做 `verified` 抽查，优先 VikingMem、TiMem、RecMem、MRAgent、MAGMA。
 4. 回填 16 篇新增论文到 `EXPERIMENT_LANDSCAPE.md` 的正式实验矩阵。
-5. 先按 `开题报告/07_下一步_导师讨论版.md` 完成 2 页导师讨论稿和 2–4 周 pilot，再扩写学校模板。
+5. 基于首轮机制预实验，完成 78 题端到端对照，再用证据更新开题研究设计与导师讨论稿。
 6. 把 `papers.json` / `edges.json` 迁移为 per-paper / per-edge 分片，降低多机冲突。
 7. 在 Zotero 中回填 item key，并逐步链接 PDF 附件。
 

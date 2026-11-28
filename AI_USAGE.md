@@ -12,6 +12,7 @@
 | 2026-11-27 | Codex | 52 篇论文的时间化 baseline、数据集和效果整理 | partial | 复用已完成 evidence 卡片；数字仍需逐项回 PDF/表格复核，跨论文不可直接横比 |
 | 2026-11-27 | Codex | 多机部署、README/ROADMAP/STATUS、CI 与文档一致性检查 | partial | 文档与生成链路已校验；仓库状态、Zotero 与关键实验数字仍需人工确认 |
 | 2026-11-27 | Codex | 硕士开题方向、写作规范、研究设计与模板 | partial | 基于 MEM evidence 与 baseline 整理；需结合学校模板、导师意见和算力做最终确认 |
+| 2026-11-29 | Codex | LongMemEval-S 记忆更新预实验：人工标注 30 个事实转换，编写来源核验和 LWW/版本账本重放 | partial | 已完成 oracle 状态更新重放，核验 60 个证据定位及数据 SHA-256。另准备本地模型抽取探针，但 Qwen 权重下载遭遇持续限速并在完成前停止，未生成任何模型推断分数；本轮不得视为端到端评测。样本为目的性抽取，统计和机制解释需人工复核。详见 [实验报告](experiments/memory_update_pilot/REPORT.md) |
 
 ## Tools used
 
@@ -20,6 +21,7 @@
 - ACL Anthology official PDFs
 - AAAI OJS
 - Crossref / OpenAlex (supplementary; rate-limited)
+- Ollama local runtime (download attempt only; no model inference completed)
 
 ## Rules
 
