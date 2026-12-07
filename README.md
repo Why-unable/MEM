@@ -32,6 +32,7 @@
 - [AI_USAGE.md](AI_USAGE.md)：AI 使用记录
 - [READING_QUEUE.md](READING_QUEUE.md)：阅读队列
 - [开题报告/README.md](开题报告/README.md)：硕士开题方向、写作规范和研究设计
+- [开题答辩/答辩材料_v18/README.md](开题答辩/答辩材料_v18/README.md)：当前答辩 PPT、演讲稿、形式化定义与页面修订记录
 
 ## 先从哪里开始
 
